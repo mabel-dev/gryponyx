@@ -1,0 +1,9 @@
+Gryponyx
+Copyright 2026 Justin Joyce
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Gryponyx's long-string tiers (17 B and over: four AES-round lanes over 16-byte
+blocks, an overlapping final load, then a combine of the lanes) follow the design
+of GxHash by Olivier Giniaux (https://github.com/ogxd/gxhash, MIT License,
+Copyright (c) 2023 Olivier Giniaux). No GxHash source code is included.

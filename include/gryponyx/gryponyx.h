@@ -20,6 +20,11 @@
 //                 Both long tiers end in combine4: the lanes absorbed in sequence,
 //                 two rounds each, so two lanes' differences cannot cancel.
 //
+// The long tiers follow the design of GxHash by Olivier Giniaux
+// (https://github.com/ogxd/gxhash, MIT); no GxHash code is included. See NOTICE.
+//
+// Copyright 2026 Justin Joyce. Licensed under the Apache License, Version 2.0.
+//
 // The same code as opteryx-core draken/ops/key_id128.h (string ids): for the same
 // keys, Gryponyx::hash(p, len) equals KeyId128Ctx::string_id on that string.
 // Little-endian hosts; AArch64+AES, x86 AES-NI, or the portable scalar round.

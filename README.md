@@ -101,3 +101,15 @@ these times leave that out.
 The adapter turns the SMHasher3 seed into the four round keys with splitmix64.
 
 Verification values: `gryponyx` 0xE49495F2, `gryponyx-lo64` 0x796469F9.
+
+## Acknowledgements
+
+The long-string tiers follow the design of [GxHash](https://github.com/ogxd/gxhash)
+by Olivier Giniaux: AES-round lanes over 16-byte blocks, with an overlapping final
+load. Gryponyx changes how the lanes are combined and adds a round before the tail,
+which removes the TwoBytes and Sparse collisions above. It also hashes strings of
+16 B or less exactly. No GxHash code is included.
+
+## License
+
+Apache License 2.0; see [LICENSE](LICENSE) and [NOTICE](NOTICE).
