@@ -33,10 +33,10 @@ with AES-NI (`-maes -msse4.1`), or the portable scalar round on anything else (d
 | ≤ 12 B | the 16-byte slot (`uint32` length, then the bytes zero-padded) through a 4-round keyed AES permutation | none: a permutation of a unique encoding |
 | 13–15 B | the same permutation on a second encoding: byte 0 the length (13–15), bytes 1–15 the string. It can't meet a ≤ 12 B slot | none |
 | 16 B | the 16 bytes through 4 rounds on a key schedule of their own | none among 16 B strings; 2⁻¹²⁸ against shorter ones |
-| 17–63 B | four overlapping 16-byte loads, each through one whitened round, then `combine4` | 2⁻¹²⁸ class |
-| ≥ 64 B | four chains over 64-byte groups; one more round on each chain, then the last 64 bytes (which overlap the group before); then `combine4` | 2⁻¹²⁸ class |
+| 17–63 B | four overlapping 16-byte loads, each through one whitened round, then `grypMix` | 2⁻¹²⁸ class |
+| ≥ 64 B | four chains over 64-byte groups; one more round on each chain, then the last 64 bytes (which overlap the group before); then `grypMix` | 2⁻¹²⁸ class |
 
-`combine4` absorbs the four lanes one after another, with two rounds before the next
+`grypMix` absorbs the four lanes one after another, with two rounds before the next
 lane joins, then three finishing rounds with the length.
 
 ## Evidence
@@ -87,7 +87,7 @@ these times leave that out.
   lanes whose last blocks had one round each met after one S-box layer, so changes to
   bytes in one AES column of each could cancel at 2⁻³² (SMHasher3 TwoBytes at 48 B,
   Sparse at 96 B). Strings over 64 B also cancelled at about 2⁻⁴² where the tail
-  overlaps a chain's previous block. Fixed by `combine4` and the extra round before the
+  overlaps a chain's previous block. Fixed by `grypMix` and the extra round before the
   tail, at about 10% on strings over 16 B.
 
 ## Run the SMHasher3 tests yourself

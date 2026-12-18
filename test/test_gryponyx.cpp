@@ -74,7 +74,7 @@ int main(int argc, char** argv) {
         }
     }
 
-    // Zero keys with two set bytes that shared a hash before combine4 and the gxB tail
+    // Zero keys with two set bytes that shared a hash before grypMix and grypL's tail
     // round (SMHasher3 TwoBytes, 2026-12-17): {len, pos, val, pos, val} x 2.
     const uint8_t twobytes[][9] = {{48, 16, 0x16, 21, 0xe3, 21, 0xa5, 31, 0xbe},
                                    {48, 17, 0xe0, 22, 0xb4, 27, 0xea, 28, 0x37},
